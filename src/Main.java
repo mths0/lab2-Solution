@@ -11,8 +11,8 @@ public class Main {
             System.out.println("--".repeat(10));
             System.out.println("Question 1: find all longest words in a given dictionary");
 
-            String[] dictionary = {"cat" , "dog" , "red" , "is" , "am"};
-            int wordLength = 3;
+            String[] dictionary = {"cat", "dog", "red", "is", "am"};
+            int wordLength = longestWord(dictionary);
 
             for (String word : dictionary) {
                 if (word.length() >= wordLength) {
@@ -51,20 +51,20 @@ public class Main {
             System.out.println("--".repeat(10));
             System.out.println("Question 3: write a program that find k the largest elements in a given array, order is not required.");
 
-            ArrayList<Integer> numbersList = new ArrayList<>(Arrays.asList(1, 4, 17, 7, 25, 3, 100));
+            int[] numbers = {1, 4, 17, 7, 25, 3, 100};
 
-            System.out.print("Enter the k to see the largest numbers 1-" + numbersList.size() + " : ");
+            System.out.print("Enter the k to see the largest numbers 1-" + numbers.length + " : ");
             int k = scanner.nextInt();
 
-            if (k <= 0 || k > numbersList.size()) {
-                System.out.println("Invalid input. K must be between 1-" + numbersList.size());
+            if (k <= 0 || k > numbers.length) {
+                System.out.println("Invalid input. K must be between 1-" + numbers.length);
             } else {
 
-                numbersList.sort(null);
+                sortArray(numbers);
 
                 System.out.println(k + " largest elements of the array are: ");
-                for (int i = k; i > 0; i--) {
-                    System.out.print(numbersList.get(numbersList.size() - i) + " ");
+                for (int i = 0; i < k; i++) {
+                    System.out.print(numbers[i] + " ");
                 }
                 System.out.println();
             }
@@ -77,10 +77,9 @@ public class Main {
             ArrayList<Integer> numbers = new ArrayList<>(Arrays.asList(5, 4, 3, 2, 1));
 
             System.out.println("Original Array: " + numbers);
-            for (int i = numbers.size() - 1; i >= 0; i--) {
-                numbers.add(numbers.get(i));
-                numbers.remove(numbers.get(i));
-            }
+
+            sortArrayList(numbers);
+
             System.out.println("Reversed Array: " + numbers);
 
         }
@@ -226,6 +225,23 @@ public class Main {
         }
     }
 
+    private static void sortArrayList(ArrayList<Integer> numbers) {
+        for (int i = numbers.size() - 1; i >= 0; i--) {
+            numbers.add(numbers.get(i));
+            numbers.remove(numbers.get(i));
+        }
+    }
+
+    private static int longestWord(String[] dictionary) {
+        String longest = dictionary[0];
+
+        for (String word : dictionary) {
+            if (word.length() > longest.length())
+                longest = word;
+        }
+        return longest.length();
+    }
+
     private static void fillArray(int[] numbers, Scanner scanner) {
         for (int i = 0; i < numbers.length; i++) {
             System.out.print("Enter a number for " + i + " index : ");
@@ -238,7 +254,7 @@ public class Main {
         int temp;
         for (int i = 0; i < numbers.length; i++) {
             for (int k = i; k < numbers.length; k++) {
-                if (numbers[i] > numbers[k]) {
+                if (numbers[i] < numbers[k]) {
                     temp = numbers[i];
                     numbers[i] = numbers[k];
                     numbers[k] = temp;
@@ -301,7 +317,7 @@ public class Main {
     private static int checkLength(String password) {
         int passwordLength = password.length();
 
-        if (passwordLength > 8)
+        if (passwordLength >= 8)
             return 3;
         if (passwordLength >= 6)
             return 2;
